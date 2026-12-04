@@ -123,6 +123,7 @@ export interface DockConfig {
   temperature: number;
   alwaysAllow: string[];
   theme: "dark" | "light";
+  glass: boolean;
 }
 
 export interface PublicConfig extends Omit<DockConfig, "alwaysAllow"> {

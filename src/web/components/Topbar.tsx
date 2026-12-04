@@ -2,11 +2,13 @@ import {
   Activity,
   Loader2,
   Menu,
+  Moon,
   PanelRight,
   Search,
   Settings,
   Shield,
   ShieldCheck,
+  Sun,
   Wifi,
   WifiOff,
 } from "lucide-react";
@@ -24,6 +26,7 @@ export function Topbar({
   onPalette,
   onAudit,
   onToggleTrust,
+  onToggleTheme,
   onToggleRight,
   onRename,
 }: {
@@ -37,6 +40,7 @@ export function Topbar({
   onPalette: () => void;
   onAudit: () => void;
   onToggleTrust: () => void;
+  onToggleTheme: () => void;
   onToggleRight: () => void;
   onRename: () => void;
 }) {
@@ -99,6 +103,14 @@ export function Topbar({
         </button>
         <button className="icon-btn" type="button" onClick={onAudit} title="Activity log">
           <Activity size={16} />
+        </button>
+        <button
+          className="icon-btn theme-btn"
+          type="button"
+          onClick={onToggleTheme}
+          title={config.theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+        >
+          {config.theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
         </button>
         <button className="icon-btn" type="button" onClick={onSettings} title="Settings">
           <Settings size={16} />

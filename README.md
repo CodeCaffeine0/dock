@@ -11,7 +11,7 @@ A local AI harness that can work on your machine — with a sandbox, real tools,
 - **Multiple providers** — OpenAI, Anthropic, OpenRouter, Groq, Ollama, LM Studio, OpenCode, custom OpenAI-compatible endpoints, plus a scripted **Demo engine** that works with no API key.
 - **Persistent sessions** — Conversations saved as JSON in `~/.dock/sessions/`. Resume where you left off.
 - **Audit log** — Every tool call, approval, and config change logged to `~/.dock/audit.jsonl`.
-- **Web UI** — Dark "dock" aesthetic. Sidebar with sessions, chat with streaming, tool cards with diffs/images, inline approvals, plan panel, system panel, command palette, settings modal, audit drawer.
+- **Web UI** — A clean, neutral black-and-white interface with light and dark themes, an optional liquid-glass finish, and a quick theme toggle in the top bar. Sidebar with sessions, chat with streaming, tool cards with diffs/images, inline approvals, plan panel, system panel, command palette, settings modal, audit drawer.
 
 ## Quick Start
 
@@ -67,11 +67,16 @@ Config lives in `~/.dock/config.json`:
   "maxSteps": 24,
   "temperature": 0.3,
   "alwaysAllow": ["read_file", "list_dir"],
-  "theme": "dark"
+  "theme": "light",
+  "glass": true
 }
 ```
 
 API keys are stored per-provider in the same file (not committed). You can also set `DOCK_API_KEY` or provider-specific env vars (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `OPENROUTER_API_KEY`).
+
+### Theme and glass
+
+`theme` is `"light"` or `"dark"`; use the sun/moon button in the top bar to switch instantly. `glass` turns the optional liquid-glass surfaces (translucent sidebar, top bar, composer and modal) on or off. Both can also be changed in **Settings → About**.
 
 ## CLI Options
 
@@ -140,7 +145,7 @@ dock/
 │       ├── App.tsx           # Main app shell
 │       ├── api.ts            # API client + SSE hook
 │       ├── lib.ts            # Formatters, utilities
-│       ├── styles.css        # All styles (dark/light, responsive)
+│       ├── styles.css        # All styles (light/dark, glass, responsive)
 │       └── components/       # React components
 │           ├── Sidebar.tsx
 │           ├── Topbar.tsx

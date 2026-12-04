@@ -12,6 +12,7 @@ import {
   Moon,
   RefreshCw,
   Shield,
+  Sparkles,
   Sun,
   Trash2,
   Unlock,
@@ -97,6 +98,7 @@ export function SettingsModal({
   const [temperature, setTemperature] = useState(config.temperature);
   const [alwaysAllow, setAlwaysAllow] = useState<string[]>(config.alwaysAllow);
   const [theme, setTheme] = useState<"dark" | "light">(config.theme);
+  const [glass, setGlass] = useState(config.glass);
   const [models, setModels] = useState<ModelInfo[]>([]);
   const [fetching, setFetching] = useState(false);
   const [fetchError, setFetchError] = useState("");
@@ -118,6 +120,7 @@ export function SettingsModal({
     setTemperature(config.temperature);
     setAlwaysAllow(config.alwaysAllow);
     setTheme(config.theme);
+    setGlass(config.glass);
     setModels([]);
     setFetchError("");
     setSaveError("");
@@ -204,6 +207,7 @@ export function SettingsModal({
         temperature,
         alwaysAllow,
         theme,
+        glass,
         ...(apiKey.trim() ? { apiKey: apiKey.trim() } : {}),
         ...(clearKey && !apiKey.trim() ? { clearKey: true } : {}),
       });
@@ -579,6 +583,19 @@ export function SettingsModal({
                     <Sun size={13} /> Light
                   </button>
                 </div>
+              </div>
+
+              <div className="toggle-row">
+                <div className="toggle-copy">
+                  <span className="toggle-title">
+                    <Sparkles size={15} />
+                    Liquid glass
+                  </span>
+                  <span className="toggle-desc">
+                    Frosted, translucent surfaces on the sidebar, top bar and composer.
+                  </span>
+                </div>
+                <Switch checked={glass} onChange={setGlass} label="Liquid glass" />
               </div>
 
               <div className="inline-note">

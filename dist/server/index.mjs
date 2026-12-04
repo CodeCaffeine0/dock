@@ -346,7 +346,8 @@ var DEFAULT_CONFIG = {
   maxSteps: 24,
   temperature: 0.3,
   alwaysAllow: [],
-  theme: "dark"
+  theme: "light",
+  glass: true
 };
 var ConfigStore = class {
   dataDir;
@@ -384,7 +385,8 @@ var ConfigStore = class {
     );
     merged.alwaysAllow = Array.isArray(merged.alwaysAllow) ? merged.alwaysAllow.filter((x) => typeof x === "string") : [];
     if (!PROVIDERS[merged.provider]) merged.provider = "demo";
-    if (merged.theme !== "light") merged.theme = "dark";
+    if (merged.theme !== "dark") merged.theme = "light";
+    merged.glass = merged.glass !== false;
     if (merged.apiKey) {
       merged.apiKeys = { ...merged.apiKeys ?? {}, [merged.provider]: merged.apiKey };
       delete merged.apiKey;
@@ -419,6 +421,7 @@ var ConfigStore = class {
       temperature: this.config.temperature,
       alwaysAllow: [...this.config.alwaysAllow],
       theme: this.config.theme,
+      glass: this.config.glass,
       hasApiKey: Boolean(key),
       apiKeyHint: key ? `\u2022\u2022\u2022\u2022${key.slice(-4)}` : "",
       keyHints,
@@ -446,6 +449,7 @@ var ConfigStore = class {
       next.alwaysAllow = [...new Set(patch.alwaysAllow.filter((x) => typeof x === "string"))];
     }
     if (patch.theme === "light" || patch.theme === "dark") next.theme = patch.theme;
+    if (typeof patch.glass === "boolean") next.glass = patch.glass;
     if (patch.apiKey === null) {
       delete next.apiKeys?.[next.provider];
       if (next.apiKey && next.provider === this.config.provider) delete next.apiKey;

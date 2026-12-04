@@ -45,7 +45,7 @@
   --transition-slow: 240ms ease;
 
   /* Glass variables */
-  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-bg: rgba(255, 255, 255, 0.8);
   --glass-border: rgba(0, 0, 0, 0.06);
   --glass-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
 }
@@ -82,7 +82,7 @@ html[data-theme="dark"] {
   --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.4), 0 4px 8px rgba(0, 0, 0, 0.25);
   --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.45), 0 8px 16px rgba(0, 0, 0, 0.3);
 
-  --glass-bg: rgba(26, 26, 26, 0.7);
+  --glass-bg: rgba(20, 20, 20, 0.8);
   --glass-border: rgba(255, 255, 255, 0.08);
   --glass-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
 }
@@ -184,6 +184,58 @@ a:hover {
   -webkit-backdrop-filter: saturate(200%) blur(30px);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
+}
+
+/* Optional liquid-glass surfaces. Neutral gradients only — no accent hues. */
+html[data-glass="on"] .app {
+  background:
+    radial-gradient(900px 520px at 12% -12%, rgba(0, 0, 0, 0.05), transparent 62%),
+    radial-gradient(760px 520px at 100% 0%, rgba(0, 0, 0, 0.04), transparent 58%),
+    radial-gradient(820px 620px at 50% 112%, rgba(0, 0, 0, 0.035), transparent 62%),
+    var(--bg);
+}
+
+html[data-theme="dark"][data-glass="on"] .app {
+  background:
+    radial-gradient(900px 520px at 12% -12%, rgba(255, 255, 255, 0.075), transparent 62%),
+    radial-gradient(760px 520px at 100% 0%, rgba(255, 255, 255, 0.055), transparent 58%),
+    radial-gradient(820px 620px at 50% 112%, rgba(255, 255, 255, 0.04), transparent 62%),
+    var(--bg);
+}
+
+html[data-glass="on"] .sidebar-shell,
+html[data-glass="on"] .topbar,
+html[data-glass="on"] .right-panel {
+  background: var(--glass-bg);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  transition: background-color var(--transition-slow), border-color var(--transition-slow);
+}
+
+html[data-glass="on"] .composer {
+  background: var(--glass-bg);
+  backdrop-filter: saturate(200%) blur(30px);
+  -webkit-backdrop-filter: saturate(200%) blur(30px);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+html[data-glass="on"] .composer-wrap {
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.02));
+}
+
+html[data-theme="dark"][data-glass="on"] .composer-wrap {
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.35));
+}
+
+html[data-glass="on"] .modal {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: saturate(200%) blur(40px);
+  -webkit-backdrop-filter: saturate(200%) blur(40px);
+}
+
+html[data-theme="dark"][data-glass="on"] .modal {
+  background: rgba(26, 26, 26, 0.94);
 }
 
 /* ---------------------------------------------------------------- layout */

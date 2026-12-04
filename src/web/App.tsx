@@ -127,9 +127,13 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (config?.theme === "light") document.documentElement.dataset.theme = "light";
-    else document.documentElement.dataset.theme = "dark";
+    if (config?.theme === "dark") document.documentElement.dataset.theme = "dark";
+    else document.documentElement.dataset.theme = "light";
   }, [config?.theme]);
+
+  useEffect(() => {
+    document.documentElement.dataset.glass = config?.glass === false ? "off" : "on";
+  }, [config?.glass]);
 
   useEffect(() => {
     if (!activeId) {
@@ -550,6 +554,7 @@ export default function App() {
           onPalette={() => setPaletteOpen(true)}
           onAudit={() => setAuditOpen(true)}
           onToggleTrust={() => void toggleTrust()}
+          onToggleTheme={() => void toggleTheme()}
           onToggleRight={() => setRightOpen((v) => !v)}
           onRename={() => void renameSession()}
         />
